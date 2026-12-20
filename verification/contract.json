@@ -2,7 +2,7 @@
   "scope": "恒定时间密码原语：无分支恒定时间字节比较 ct_eq、掩码条件选择 ct_select (FO 隐式拒绝密钥选择器)、恒定时间交换 ct_cswap 及安全清零 secure_zero。",
   "domain": "选择标志 cond (0/1/2=非法) x 长度 (0/8/16/32) x 字节相等与否 (0..1) x 清零后检验 (0..1) 共 48 组状态。",
   "mutant": [
-    "        out[i] = core::select_u8(mask, a[i], b[i]);",
-    "        out[i] = core::select_u8(mask, b[i], a[i]);"
+    "        out[i] = pqc_constant_core::select_u8(mask, a[i], b[i]);",
+    "        out[i] = pqc_constant_core::select_u8(mask, b[i], a[i]);"
   ]
 }

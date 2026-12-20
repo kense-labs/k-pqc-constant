@@ -1,7 +1,7 @@
 namespace pqc_constant;
 
 import std;
-import .internal.core;
+import .internal.pqc_constant_core;
 
 struct CtSelectResult {
     ok:           bool   = false,
@@ -19,11 +19,11 @@ fn constant_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn ct_eq(a: const u8[:], b: const u8[:]) -> bool {
-    return core::ct_eq_bytes(a, b);
+    return pqc_constant_core::ct_eq_bytes(a, b);
 }
 
 fn secure_zero(buf: u8[32]&) -> bool {
-    return core::zeroize32(buf);
+    return pqc_constant_core::zeroize32(buf);
 }
 
 // Constant-time Fujisaki-Okamoto key selector: cond=1 selects a (real secret), cond=0 selects b (rejection key)
@@ -34,11 +34,11 @@ fn ct_select(cond: i64, a: const u8[:], b: const u8[:]) -> CtSelectResult {
     if a.len != b.len || a.len <= 0 || a.len > 32 {
         return CtSelectResult { ok: false, rc: 2, .. };
     }
-    let mask = core::mask_from_bit(cond);
+    let mask = pqc_constant_core::mask_from_bit(cond);
     var out: u8[32] = [0; 32];
     for i in 0..a.len {
-        out[i] = core::select_u8(mask, a[i], b[i]);
+        out[i] = pqc_constant_core::select_u8(mask, a[i], b[i]);
     }
-    let eq = core::ct_eq_bytes(a, b);
+    let eq = pqc_constant_core::ct_eq_bytes(a, b);
     return CtSelectResult { ok: true, rc: 0, len: a.len, equal_inputs: eq, out: out };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_constant_core;
 
 import std;
 
