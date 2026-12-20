@@ -1,6 +1,6 @@
 # k-pqc-constant
 
-K2019 · 恒定时间与内存清零 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2019 · 恒定时间与内存清零 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 恒定时间密码原语：无分支恒定时间字节比较 ct_eq、掩码条件选择 ct_select (FO 隐式拒绝密钥选择器)、恒定时间交换 ct_cswap 及安全清零 secure_zero。
 
@@ -11,7 +11,7 @@ K2019 · 恒定时间与内存清零 · **v0.1.0** · K `>=0.8.5` · [MIT](LICEN
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_constant;`：
 
 ```sh
-k add kense-labs/k-pqc-constant --version "^0.1.0"
+k add kense-labs/k-pqc-constant --version "^0.1.1"
 k lock
 k audit
 ```
