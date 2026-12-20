@@ -19,7 +19,7 @@ fn ct_eq_bytes(a: const u8[:], b: const u8[:]) -> bool {
     if a.len != b.len { return false; }
     var diff: u64 = 0;
     for i in 0..a.len {
-        diff |= (a[i] ^ b[i]) as u64;
+        diff |= (a[i] ^ b[i]);
     }
     diff |= diff >> 4;
     diff |= diff >> 2;

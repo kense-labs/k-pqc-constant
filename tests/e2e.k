@@ -27,5 +27,7 @@ fn main() {
     // 03. Equal buffers report equal_inputs == true
     let same = pqc_constant::ct_select(1, real_k[..], real_k[..]);
     assert(same.ok && same.equal_inputs && same.out[0] == 0x11);
+    assert(pqc_constant::constant_diagnostic(2) == "input buffer lengths mismatched or outside 1..32 bytes");
+    assert(pqc_constant::constant_diagnostic(99) == "unknown constant-time error");
     print("E2E OK");
 }
