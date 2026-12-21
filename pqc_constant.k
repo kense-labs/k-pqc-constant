@@ -18,16 +18,16 @@ fn constant_diagnostic(rc: i64) -> const u8[:] {
     return "unknown constant-time error";
 }
 
-fn ct_eq(a: const u8[:], b: const u8[:]) -> bool {
+inline fn ct_eq(a: const u8[:], b: const u8[:]) -> bool {
     return pqc_constant_core::ct_eq_bytes(a, b);
 }
 
-fn secure_zero(buf: u8[32]&) -> bool {
+inline fn secure_zero(buf: u8[32]&) -> bool {
     return pqc_constant_core::zeroize32(buf);
 }
 
 // Constant-time Fujisaki-Okamoto key selector: cond=1 selects a (real secret), cond=0 selects b (rejection key)
-fn ct_select(cond: i64, a: const u8[:], b: const u8[:]) -> CtSelectResult {
+inline fn ct_select(cond: i64, a: const u8[:], b: const u8[:]) -> CtSelectResult {
     if cond != 0 && cond != 1 {
         return CtSelectResult { ok: false, rc: 1, .. };
     }
@@ -35,10 +35,11 @@ fn ct_select(cond: i64, a: const u8[:], b: const u8[:]) -> CtSelectResult {
         return CtSelectResult { ok: false, rc: 2, .. };
     }
     let mask = pqc_constant_core::mask_from_bit(cond);
-    var out: u8[32] = [0; 32];
+    var out:  u8[32] = [0; 32];
+    var diff: u64    = 0;
     for i in 0..a.len {
         out[i] = pqc_constant_core::select_u8(mask, a[i], b[i]);
+        diff |= (a[i] ^ b[i]);
     }
-    let eq = pqc_constant_core::ct_eq_bytes(a, b);
-    return CtSelectResult { ok: true, rc: 0, len: a.len, equal_inputs: eq, out: out };
+    return CtSelectResult { ok: true, rc: 0, len: a.len, equal_inputs: diff == 0, out: out };
 }
